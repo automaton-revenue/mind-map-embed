@@ -1,0 +1,9 @@
+{
+  "id": "mind-map-embed",
+  "name": "Mind Map Embed",
+  "version": "1.0.0",
+  "minAppVersion": "1.7.2",
+  "description": "Show any note, or one section of it, as a live mind map inside another note or in a tab. Export to SVG and PNG.",
+  "author": "automaton-revenue",
+  "isDesktopOnly": false
+}

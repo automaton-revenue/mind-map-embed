@@ -1,0 +1,62 @@
+.mind-map-embed { position: relative; width: 100%; }
+.workspace-leaf-content[data-type="mind-map-embed-view"] .view-content { padding: 0; overflow: hidden; }
+.mind-map-embed:not(.is-embedded) { height: 100%; }
+.mind-map-embed-frame { width: 100%; height: 100%; }
+.mind-map-embed.is-embedded .mind-map-embed-frame {
+	height: var(--mind-map-embed-height, 60px);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+}
+.mind-map-embed-frame svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	font-family: var(--font-text);
+}
+.mind-map-embed.is-embedded .mind-map-embed-frame svg { touch-action: pan-y; }
+.mind-map-embed-frame svg:focus { outline: none; }
+.mind-map-embed-frame svg:focus-visible { outline: 2px solid var(--background-modifier-border-focus); outline-offset: -2px; }
+.mind-map-embed-frame svg.is-dragging { cursor: grabbing; }
+.mind-map-embed-message { padding: var(--size-4-4); color: var(--text-muted); }
+.mind-map-embed-toolbar {
+	position: absolute;
+	right: 6px;
+	bottom: 6px;
+	z-index: 1;
+	display: flex;
+	gap: 2px;
+	background: var(--background-primary);
+	border-radius: var(--radius-s);
+}
+/* In a tab the status bar of the app lies over the lower right corner. */
+.mind-map-embed:not(.is-embedded) .mind-map-embed-toolbar { top: 6px; bottom: auto; }
+.mind-map-embed.is-embedded .mind-map-embed-toolbar { opacity: 0; }
+.mind-map-embed.is-embedded:hover .mind-map-embed-toolbar,
+.mind-map-embed.is-embedded:focus-within .mind-map-embed-toolbar,
+.is-mobile .mind-map-embed.is-embedded .mind-map-embed-toolbar { opacity: 1; }
+.mind-map-embed-toolbar .is-active { color: var(--interactive-accent); }
+
+.mind-map-embed .is-root { --branch: var(--text-muted); }
+.mind-map-embed .is-branch-0 { --branch: var(--color-blue); }
+.mind-map-embed .is-branch-1 { --branch: var(--color-green); }
+.mind-map-embed .is-branch-2 { --branch: var(--color-orange); }
+.mind-map-embed .is-branch-3 { --branch: var(--color-purple); }
+.mind-map-embed .is-branch-4 { --branch: var(--color-red); }
+.mind-map-embed .is-branch-5 { --branch: var(--color-cyan); }
+.mind-map-embed-link { fill: none; stroke: var(--branch); stroke-width: 1.5px; }
+.mind-map-embed-node { cursor: pointer; }
+.mind-map-embed-node > rect { fill: var(--background-secondary); stroke: var(--branch); stroke-width: 1px; }
+.mind-map-embed-node text { fill: var(--text-normal); font-weight: 400; }
+.mind-map-embed-node.is-bold > text { font-weight: 600; }
+.mind-map-embed-node.is-done > text { fill: var(--text-muted); }
+.mind-map-embed-node:hover > rect { stroke-width: 2px; }
+.mind-map-embed-node.is-selected > rect { stroke: var(--interactive-accent); stroke-width: 2.5px; }
+.mind-map-embed-knob .mind-map-embed-touch { fill: transparent; stroke: none; }
+@media (pointer: fine) { .mind-map-embed-knob .mind-map-embed-touch { width: 24px; } }
+.mind-map-embed-knob circle { fill: var(--background-primary); stroke: var(--branch); stroke-width: 1px; }
+.mind-map-embed-knob:hover circle { stroke-width: 2px; }
+.mind-map-embed-node .mind-map-embed-knob text { fill: var(--text-muted); font-weight: 400; }
