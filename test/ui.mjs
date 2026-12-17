@@ -227,10 +227,13 @@ await scene("theme change: new widths, fold kept, export in the new colours", S,
 await scene("settings: the new list and the old page offer the same and write the same keys", S, async (h) => {
 	const r = await h.ev(async () => {
 		const tab = W.plugin.tab; tab.containerEl = document.createElement("div"); window.settingRows = []; tab.display();
-		const defs = tab.getSettingDefinitions(); for (const x of settingRows) await x.change(x.value === true ? false : x.limits[0]);
-		return { defs, old: settingRows.map((x) => ({ name: x.name, desc: x.desc, limits: x.limits, value: x.value })), saved: W.plugin.data };
+		const defs = tab.getSettingDefinitions(), first = settingRows.map((x) => x.desc); for (const x of settingRows) await x.change(x.value === true ? false : x.limits[0]);
+		return { defs, first, old: settingRows.map((x) => ({ name: x.name, desc: x.desc, limits: x.limits, value: x.value })), saved: W.plugin.data };
 	});
-	assert.deepEqual(r.defs.map((d) => [d.name, d.desc]), r.old.map((d) => [d.name, d.desc]));
+	const now = (d, v) => (d.control.type === "slider" ? `${d.desc} Now: ${v}.` : d.desc);
+	assert.deepEqual(r.defs.map((d) => d.name), r.old.map((d) => d.name));
+	assert.deepEqual(r.first, r.defs.map((d) => now(d, d.control.defaultValue)), "before 1.13 a slider shows no number, the text has to");
+	assert.deepEqual(r.old.map((d) => d.desc), r.defs.map((d) => now(d, r.saved[d.control.key])));
 	assert.deepEqual(r.defs.map((d) => d.control.defaultValue), r.old.map((d) => d.value));
 	assert.deepEqual(r.defs.map((d) => (d.control.type === "slider" ? [d.control.min, d.control.max, d.control.step] : undefined)), r.old.map((d) => d.limits ?? undefined));
 	assert.deepEqual(r.saved, { levels: 1, lists: false, height: 200, labelWidth: 120 }); assert.deepEqual(r.defs.map((d) => d.control.key).sort(), Object.keys(r.saved).sort());

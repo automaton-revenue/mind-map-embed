@@ -48,7 +48,11 @@ export class MapSettingTab extends PluginSettingTab {
 				}));
 			} else {
 				const key = row.key;
+				// These versions draw a slider without its number, so the text says it.
+				const tell = (v: number): void => void setting.setDesc(`${row.desc} Now: ${v}.`);
+				tell(plugin.settings[key]);
 				setting.addSlider((s) => s.setLimits(row.min, row.max, row.step).setValue(plugin.settings[key]).onChange(async (v) => {
+					tell(v);
 					plugin.settings[key] = v;
 					await plugin.saveData(plugin.settings);
 				}));

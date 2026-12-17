@@ -53,7 +53,7 @@ No network use, no account, no tracking. The plugin reads the notes you show. It
 
 The code and this text were written by an AI (Claude) for the owner of this repository. The tests are in `test/`.
 
-Tested in Obsidian 1.15.1 on Windows, with its phone layout imitated there. Not yet tried on a real phone, on a Mac or Linux, or in older versions.
+Tested in Obsidian 1.15.1 on Windows, with its phone layout imitated there. Not yet tried on a real phone, on a Mac or Linux, or in older versions. For 1.7.4 and 1.12.7 the calls, icons and colours the plugin uses were only looked up in the code of the app.
 
 ## Build
 
