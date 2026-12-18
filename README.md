@@ -43,6 +43,8 @@ Use the ribbon icon, the command **Open this note as a map**, or the menu of a f
 
 - You cannot edit the note in the map.
 - Callouts, quotes, tables, code, formulas and pictures are left out. Plain paragraphs are drawn only when a note has no headings and no lists.
+- A short list item with a text on the line below it shows only the item. An item that your editor broke because the line was full is shown as one text.
+- A box shows at most 300 characters.
 - A very large note opens with fewer levels, so that about 400 boxes are drawn at first.
 
 ## Privacy

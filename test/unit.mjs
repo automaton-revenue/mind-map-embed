@@ -66,7 +66,28 @@ p("fact[^1] text ^abc-1", "fact text");
 p("<b>x</b> a < b and c > d", "x a < b and c > d");
 p("cost $5 and $6, $a_1 + b_1$", "cost $5 and $6, a_1 + b_1");
 p("zażółć _gęślą_ 日本語 **강조**", "zażółć gęślą 日本語 강조");
+p("[a [b] c](http://d.e) and [`f[0]`](g)", "a [b] c and f[0]");
+p("x &rlm;&amp; y&nbsp;z &lt;b&gt; &#8212; &#x41; `&amp;` &unknown; AT&T;", "x \u200f& y z <b> — A &amp; &unknown; AT&T;");
+p("end.<a href=https://a.b/c>1</a> and <https://q.w>", "end.1 and https://q.w");
+p("&#xE000;0&#xE000; `x` &#0; &#x110000;", "&#xE000;0&#xE000; x &#0; &#x110000;");
 p("**`[[x]]`** \\[[y]]", "[[x]] [[y]]");
+
+// Faults of 1.0.1, found in notes by many authors (test/lists.mjs)
+const W = "- Generate a built book before the change you want to test by running `mdbook";
+is("a wrapped item is joined", W + "\n  build -d tmp` and then\n  look\n- b", "T(Generate a built book before the change you want to test by running mdbook build -d tmp and then look | b)");
+is("a wrapped item, every line full", "- " + "word ".repeat(15) + "\n  " + "more ".repeat(15) + "\nlast one\n  - c", `T(${"word ".repeat(15)}${"more ".repeat(15)}last one(c))`);
+is("details under a short title stay out", "- Title\n  details of it\n- b", "T(Title | b)");
+is("a hard break ends the label", "- " + "word ".repeat(15) + "  \n  more", `T(${"word ".repeat(15).trim()})`);
+is("an open code mark joins short lines", "- run `a\n  b` now\n- c", "T(run a b now | c)");
+is("a lone mark does not swallow the next item", "- it`s\n- c", "T(it`s | c)");
+is("a picture, table, quote or code after a full line", ["![[p.png]]", "| a | b |", "> q", "```\n  x\n  ```"].map((x) => "- " + "word ".repeat(15) + "\n  " + x).join("\n\npara\n\n"), `T(${Array(4).fill("word ".repeat(15).trim()).join(" | ")})`);
+is("text after a blank line is not joined", "- " + "word ".repeat(15) + "\n\n  more", `T(${"word ".repeat(15).trim()})`);
+is("wrapped task", "- [x] " + "word ".repeat(15) + "\n  end", `T(${"word ".repeat(15)}end)`);
+is("a number that ends a sentence is no item", "# A\ntext of RFC\n1681. More\n\n2. b", "A(b)");
+is("a list may follow text at once", "# A\ntext\n1. a\n2. b\n\ntext\n- c", "A(a | b | c)");
+is("reference links", "# A\n- [x y][r] and [R] and [z][] and [no][q] [1]\n\n[r]: http://a.b\n[Z]: <c>", "A(x y and R and z and [no][q] [1])");
+is("definitions are no text", "one [a]\n\n[a]: http://b.c\n\n[^1]: note\n\ntwo", "T(one a | two)");
+is("section whose heading holds a link", "# A\n## [B](http://c.d) x\n- y", "B x(y)", { heading: "B http c.d x" });
 
 t("block text", () => {
 	assert.deepEqual(readSpec("[[A b#C|x]]\nlevels: 2\nheight: 300\nlists: no"), { link: "A b", heading: "C", levels: 2, height: 300, lists: false });

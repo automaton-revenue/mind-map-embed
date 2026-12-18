@@ -1,7 +1,7 @@
 {
   "id": "mind-map-embed",
   "name": "Mind Map Embed",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersion": "1.7.2",
   "description": "Show any note, or one section of it, as a live mind map inside another note or in a tab. The mindmap is drawn from the outline: headings and lists. Export to SVG and PNG.",
   "author": "automaton-revenue",
